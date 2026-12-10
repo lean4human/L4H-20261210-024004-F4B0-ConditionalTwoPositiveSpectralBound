@@ -14,7 +14,7 @@
       "kind": "open-question",
       "reading": {
         "en": {
-          "statement": "For every integer $d\\ge 1$ and every complex-linear endomorphism $L$ of $M_d(\\mathbb C)$, suppose $L$ is conditionally $2$-positive. Must the superoperator trace $\\operatorname{tr}(L)$ be real and satisfy\n\n$$\n\\operatorname{tr}(L)\\le d\\min_{\\lambda\\in\\sigma(L)}\\operatorname{Re}(\\lambda)\n+(d^2-d)\\max_{\\lambda\\in\\sigma(L)}\\operatorname{Re}(\\lambda).\n$$",
+          "statement": "For every integer $d\\ge 1$ and every complex-linear endomorphism $L$ of $M_d(\\mathbb C)$, suppose $L$ is conditionally $2$-positive. Must the superoperator trace $\\operatorname{tr}(L)$ be real and satisfy the following inequality?\n\n$$\n\\operatorname{tr}(L)\\le d\\min_{\\lambda\\in\\sigma(L)}\\operatorname{Re}(\\lambda)\n+(d^2-d)\\max_{\\lambda\\in\\sigma(L)}\\operatorname{Re}(\\lambda)\n$$",
           "title": "Trace bound conjecture for conditionally 2-positive maps",
           "value": "The conjecture asks whether the spectral trace bound survives removal of trace preservation, with the largest real part of an eigenvalue accounting for the location of the spectrum."
         },
@@ -34,8 +34,8 @@
         "locator": "arXiv:2506.02145v1, §3 (Outlook), p. 11 (PDF p. 11), Eq. (10) and the following definition of conditional 2-positivity.",
         "path": "README.md",
         "prior_credit": "The four authors pose Eq. (10) for conditionally 2-positive maps. Theorems 1 and 2 of the same version prove the bounds under trace preservation for 2-positive maps and generators of 2-positive dynamics, respectively. TrureTuring proves the full Eq. (10) assertion, including reality of the superoperator trace, in D5.S3.Quantum.QuantumChannels.ConditionalTwoPositiveSpectralBound.result at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
-        "revision": "c55ce9b85178819c179c2cd941267017fb041e4d",
-        "sha256": "57eaab1fe0381983afb09c7418892d6b94a74cf7ac163398ef088fd82ec62968"
+        "revision": "c6a5ff9127a112fb2db22e473002ad3f03dd6f1b",
+        "sha256": "0626d31a0fac55ae1328e4c5939af4d9efb0458867071be9b7e61c21a921d847"
       },
       "state": "preparing",
       "target_digest": "e2996aceb294bf54243be5d8c2acd02f9898ff810f121499c0275a6dba1b83c6"
