@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "d=1 仍给出一维复向量空间。0 < d 排除零阶矩阵情形，使后续谱端点有意义。",
+      "clause": "dimension-and-map",
+      "conclusion": "在各个准入的 d 和 L 下，Lean 给出同一个迹实性与谱界合取。两条结论共享该 d 和 L。",
+      "definitions": "MatrixSpace d 是 Matrix (Fin d) (Fin d) ℂ，恰为 d 阶复方阵构成的 d² 维复向量空间。同域与同陪域的 →ₗ[ℂ] 表示复线性自映射。",
+      "dependencies": "Fin d 提供 d 个行列指标，标准矩阵单位给出复基，LinearMap 的 ℂ 参数指定所用标量域。",
+      "hypotheses": "先以正整数阶数确定矩阵空间，再施加以 L 为变量的条件 2-正性前提。一个 d 可以对应任意多个这样的 L。",
+      "nonvacuity": "对任意正整数 d 都可取零自映射作为 L，复合指数在该矩阵空间上恒为恒等映射。",
+      "quantifiers": "量词依次覆盖每个正整数 d 和该维数下的每个复线性自映射 L。Lean 的 ∀ d 与 0 < d → 恰好选择这些整数。",
+      "scope_and_credit": "论文 §2 第 3 页固定复矩阵上的线性映射，§3 第 11 页将式（10）推广到这一定义域上的任意条件 2-正映射。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "t=0 时，t • L 为零，复合指数是环的一元即恒等自映射，与题面的闭区间端点一致。",
+      "clause": "composition-exponential",
+      "conclusion": "送入二阶放大的映射就是 e^{tL}。取 .toLinearMap 后保留同一映射在所有复矩阵上的作用。",
+      "definitions": "复线性自映射通过有限维连续性进入连续线性自映射的赋范环。t • L 的幂按映射复合计算，NormedSpace.exp 的结果再取回复线性映射。",
+      "dependencies": "Mathlib 的 LinearMap.toContinuousLinearMap、ContinuousLinearMap.toNormedRing 与 NormedSpace.exp 实现有限维线性算子在复合环中的指数。",
+      "hypotheses": "有限维复矩阵空间保证线性映射连续，算子指数的定义对任意实 t 有效。非负限制位于调用该定义的前提。",
+      "nonvacuity": "当 L=0 时，任意实 t 都给出恒等映射。当 L=αI 且 α 为实时，指数映射按正实标量 e^{tα} 缩放矩阵。",
+      "quantifiers": "operatorExp 由 d、L 与实参数 t 决定。目标的假设将 t 依次取遍所有非负实数。",
+      "scope_and_credit": "论文第 11 页用一参数半群说明 e^{tL} 的含义。第 10 页以该指数的差商恢复生成元 L，确认指数作用于自映射。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "d=1 时，乘积指标仍保留两个辅助行列，给出 M₂ 上的映射。T 为恒等时，放大也为恒等。",
+      "clause": "identity-amplification",
+      "conclusion": "在纯张量 A⊗B 上，放大作用为 A⊗T(B)。纯张量张成空间，所以这唯一确定了论文定义的扩展映射。",
+      "definitions": "TensorProduct.map 的左因子是 MatrixSpace 2 上的恒等。把张量基元素 E_ab⊗E_ij 重排到行 (a,i)、列 (b,j) 的矩阵单位，即得到通常的 Kronecker 识别。",
+      "dependencies": "Mathlib 的标准矩阵基、张量积基、LinearMap.toMatrix、prodProdProdComm、Matrix.reindex 和 Matrix.toLin 给出上述坐标转换。",
+      "hypotheses": "复数上的矩阵单位识别在 M₂⊗M_d 与 M₂d 之间保持乘法与共轭转置，因此同一半正定锥可以用乘积指标矩阵表示。",
+      "nonvacuity": "例如辅助矩阵单位 E₀₀ 与主空间任一对角矩阵单位的张量给出非零半正定输入，可直接核对识别。",
+      "quantifiers": "amplify 先对每个 d 和该矩阵空间上的复线性映射 T 定义。目标在每个准入 t 处代入 T=e^{tL}。",
+      "scope_and_credit": "论文第 3 页先用纯张量公式定义任意 k 的恒等放大，第 11 页条件 2-正性针对 k=2。目标使用这个固定辅助阶数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "t=0 包含在前提中，恒等放大保半正定。X=0 依线性保持为零，半正定锥的边界同样包含在量词内。",
+      "clause": "conditional-two-positivity",
+      "conclusion": "形式前提对应条件 2-正性成立，随后外层蕴含给出 L 本身的迹实性和式（10）。",
+      "definitions": "PosSemidef 表示复矩阵的半正定性。对 X 与放大后的 X 使用同一个谓词，组成论文第 3 页所定义的正映射条件。",
+      "dependencies": "前提调用已核对的 operatorExp 和 amplify，并使用 Mathlib 的 Matrix.PosSemidef 描述输入与输出。",
+      "hypotheses": "完整前提是每个非负实 t 的指数映射都 2-正。每个输入 X 只需满足半正定性，且输出必须满足同一条件。",
+      "nonvacuity": "任意正整数 d 取 L=0，所有非负时刻的放大都是恒等，对整个半正定锥满足前提。",
+      "quantifiers": "Lean 先遍历全部实 t，再在 0 ≤ t 时遍历所有放大空间的 X。X 的隐式绑定只影响调用记法，量词仍然是全称。",
+      "scope_and_credit": "原文第 11 页把条件 2-正性定义为所有非负时刻指数的 2-正性。原文随后的类别举例共同落在这个全称定义内。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "d=1 时 L 由一个复标量 ℓ 给出。条件 2-正性使每个非负 t 的 e^{tℓ} 为正实数，零处求导得 ℓ 为实数，亦即该维数下的迹实性。",
+      "clause": "superoperator-trace-reality",
+      "conclusion": "t>0 的差商 (e^{tL}−I)/t 保持厄米实子空间，令 t 从右趋于零也得到该性质对 L 成立。厄米空间的实基是整个矩阵空间的复基，L 在该基中的矩阵有实系数，从而迹为实。",
+      "definitions": "LinearMap.trace ℂ (MatrixSpace d) L 取 d² 维复空间上线性算子的迹。其虚部等于零正是这个复数属于实数的条件。",
+      "dependencies": "有限维上的算子差商趋于生成元，厄米矩阵构成闭实子空间。Lean 目标以线性算子迹的 Complex.im 直接表达所要的实性。",
+      "hypotheses": "将半正定矩阵置于辅助空间的首个对角块并压缩输出，可由 2-正性得到 e^{tL} 的正性，因此它保持厄米矩阵的实子空间。",
+      "nonvacuity": "任何实标量乘恒等的 L 给出实数迹 d²α，并满足条件 2-正性。例如 α=1 时迹严格为正。",
+      "quantifiers": "迹实性在同一个 d、L 及条件 2-正性的全称蕴含内。它出现在任意谱端点比较之前。",
+      "scope_and_credit": "论文第 4 页定义超算子迹，并在 Remark 1(i) 说明保厄米映射的迹为实。第 11 页式（10）采用实数次序，双语题面与 Lean 将该比较所含的实数性明确列出。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "d=1 时该集合为单点，两端点相等。多个重根或不同特征值具有相同实部时，按集合取像仍保留端点。",
+      "clause": "real-part-spectrum",
+      "conclusion": "实部像同样有限且非空，sInf 与 sSup 分别取得同一集合上的最小与最大实部。重复特征值对这两个端点的值无影响。",
+      "definitions": "有限维复线性算子的特征多项式根是其特征值。根属于多重集的条件形成集合，再经 Complex.re 取像，得到论文的 ℜ(σ(L))。",
+      "dependencies": "Mathlib 的 LinearMap.charpoly、Polynomial.roots 和 Complex.re 对应特征多项式、其复根和实部函数，有限非空性保证实数极值。",
+      "hypotheses": "d>0 确保复维数 d² 为正，故首一特征多项式次数大于零。复数域代数闭，保证根集有限且非空。",
+      "nonvacuity": "正维保证每个 L 都有至少一个复特征值。取 L=0 时，实部像实际为单点集合 {0}。",
+      "quantifiers": "对每个准入 d 和 L，realSpectrum 由 L 的全部复特征值构成实部像，量词覆盖所有特征值。",
+      "scope_and_credit": "论文第 3 页指定 σ 为线性算子谱、ℜ 为取实部。式（10）的两个极值都依此定义，并在 Lean 中共用 realSpectrum。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "d=1 时最大端点权重为零，迹等于唯一特征值，整式为等号。两个端点重合时，右端为 d² 倍共同的实部。",
+      "clause": "spectral-trace-bound",
+      "conclusion": "Lean 写成 ≤，右端是 d 乘最小实部加 (d²−d) 乘最大实部。系数都在 ℝ 中计算，对应两种语言和式（10）的方向及权重。",
+      "definitions": "因为左项迹的虚部为零，实部等于按实数解释的超算子迹。sInf 是最小谱实部，sSup 是最大谱实部。",
+      "dependencies": "实数的条件完备序对有限非空的 realSpectrum 给出两端点。LinearMap.trace 的实部与 ℕ 到 ℝ 的强制转换对应式（10）中的实数运算。",
+      "hypotheses": "上界与迹实性共享条件 2-正性前提。正维与复线性保证所用的谱端点有值，迹实性为左项的实数比较提供解释。",
+      "nonvacuity": "L=0 在所有正阶数取等号。取 d≥2 以及具有不同对角项的实对角矩阵 A，令 L(X)=AX+XA，则指数由 e^{tA} 共轭夹乘给出，允许实际出现不同谱端点。",
+      "quantifiers": "该上界针对每个正阶数 d 和满足前提的 L。两处谱端点都在这个 L 的同一个谱实部集合中取值。",
+      "scope_and_credit": "上界来自论文第 11 页式（10）。同版定理 1 和 2 给出带保迹条件的结果，固定的 TrureTuring 声明给出此处两端点形式的正向解答。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "原文的任意条件 2-正映射包括 d=1 和取等情形。目标同时包含零映射以及指数改变输入迹的映射。",
+      "clause": "sole-hypothesis-and-direction",
+      "conclusion": "肯定回答对应原目标 wishpool_target_prop 本身，结论合取为迹的虚部等于零以及式（10）的实数上界。",
+      "definitions": "作者用条件 2-正性统一所列各类映射。Lean 将该统一类表示为全体非负时刻的指数放大均保半正定。",
+      "dependencies": "完整 Lean 目标由同一文件中的矩阵空间、指数、放大和谱实部定义以及 Mathlib 运算封闭陈述。候选引用固定的上游 result : claim。",
+      "hypotheses": "关于 L 的唯一条件是其条件 2-正性。整个命题允许任意迹行为与任意谱端点取值，只要求前述复方阵空间和正阶数。",
+      "nonvacuity": "L 为恒等自映射时 e^{tL} 按 e^t 缩放输入矩阵，对 t>0 改变非零迹，却保半正定。此例验证域确实涵盖任意迹行为。",
+      "quantifiers": "外层依次对 d 和 L 全称量化，然后给出条件 2-正性蕴含两条结论的命题，表示对论文所问是否成立的正向断言。",
+      "scope_and_credit": "原文四位作者在 arXiv:2506.02145v1 的 §3 提出该猜想，TrureTuring 在固定声明中证明其正向断言。本文 §3 的其他问题各有单独的论题和定位。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f1fd905cdc562ca03200616f473675411a0bf20907f3499b9515fa9d0695502d",
+  "repository": "lean4human/L4H-20261210-024004-F4B0-ConditionalTwoPositiveSpectralBound",
+  "reviewer_operation": "site-review-u8mc4CbEJrXFnGK2OCPHlY0ehmQR7PPLNz97lH6-4Ik",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "论文 §2 第 3–4 页给出复矩阵上的自映射、半正定性、左张量恒等放大、线性算子谱、实部与超算子迹。§3 第 11 页式（10）和紧邻定义询问全部条件 2-正映射，允许任意迹行为。八项逐字锚点覆盖准入的维数和映射、复合指数、恒等放大、逐时保半正定、迹实性、谱实部集合、带权上界及肯定回答的范围。迹实性由放大正性、厄米空间的闭性与零时刻差商推出，所以正文显式的实数性与式（10）的实数比较一致。正维使谱实部的两个端点均有值，维数一和时间零均纳入。定理 1 与定理 2 的保迹结果和 §3 的其余问题各有独立定位。",
+  "source_digest": "0626d31a0fac55ae1328e4c5939af4d9efb0458867071be9b7e61c21a921d847",
+  "target_id": "proposition"
+}

@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $d\\ge 1$ and every complex-linear endomorphism $L$ of $M_d(\\mathbb C)$",
+      "id": "dimension-and-map",
+      "lean_fragment": "  ∀ (d : ℕ), 0 < d → ∀ L : MatrixSpace d →ₗ[ℂ] MatrixSpace d,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exponential is that of the linear endomorphism, defined using composition.",
+      "id": "composition-exponential",
+      "lean_fragment": "noncomputable def ConditionalTwoPositiveSpectralBound.operatorExp {d : ℕ}\n    (L : MatrixSpace d →ₗ[ℂ] MatrixSpace d) (t : ℝ) :\n    MatrixSpace d →ₗ[ℂ] MatrixSpace d :=\n  letI : NormedRing (MatrixSpace d →L[ℂ] MatrixSpace d) :=\n    ContinuousLinearMap.toNormedRing\n  (NormedSpace.exp (t • L.toContinuousLinearMap)).toLinearMap",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the amplification $\\mathrm{id}_{M_2(\\mathbb C)}\\otimes e^{tL}$",
+      "id": "identity-amplification",
+      "lean_fragment": "noncomputable def ConditionalTwoPositiveSpectralBound.amplify {d : ℕ}\n    (T : MatrixSpace d →ₗ[ℂ] MatrixSpace d) :\n    Matrix (Fin 2 × Fin d) (Fin 2 × Fin d) ℂ →ₗ[ℂ]\n      Matrix (Fin 2 × Fin d) (Fin 2 × Fin d) ℂ :=\n  let basis := Module.Basis.tensorProduct (Matrix.stdBasis ℂ (Fin 2) (Fin 2))\n    (Matrix.stdBasis ℂ (Fin d) (Fin d))\n  let coeffs := LinearMap.toMatrix basis basis\n    (TensorProduct.map (LinearMap.id : MatrixSpace 2 →ₗ[ℂ] MatrixSpace 2) T)\n  let reindex := Equiv.prodProdProdComm (Fin 2) (Fin 2) (Fin d) (Fin d)\n  Matrix.toLin (Matrix.stdBasis ℂ (Fin 2 × Fin d) (Fin 2 × Fin d))\n    (Matrix.stdBasis ℂ (Fin 2 × Fin d) (Fin 2 × Fin d))\n    (Matrix.reindex reindex reindex coeffs)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conditional $2$-positivity means that for every real $t\\ge 0$, the amplification $\\mathrm{id}_{M_2(\\mathbb C)}\\otimes e^{tL}$ takes positive semidefinite matrices in $M_2(\\mathbb C)\\otimes M_d(\\mathbb C)$ to positive semidefinite matrices.",
+      "id": "conditional-two-positivity",
+      "lean_fragment": "    (∀ (t : ℝ), 0 ≤ t → ∀ ⦃X : Matrix (Fin 2 × Fin d) (Fin 2 × Fin d) ℂ⦄,\n      X.PosSemidef → (amplify (operatorExp L t) X).PosSemidef) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must the superoperator trace $\\operatorname{tr}(L)$ be real and satisfy the following inequality?",
+      "id": "superoperator-trace-reality",
+      "lean_fragment": "    (LinearMap.trace ℂ (MatrixSpace d) L).im = 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\sigma(L)$ is the set of its complex eigenvalues.",
+      "id": "real-part-spectrum",
+      "lean_fragment": "def ConditionalTwoPositiveSpectralBound.realSpectrum {d : ℕ}\n    (L : MatrixSpace d →ₗ[ℂ] MatrixSpace d) : Set ℝ :=\n  Complex.re '' {z : ℂ | z ∈ L.charpoly.roots}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\operatorname{tr}(L)\\le d\\min_{\\lambda\\in\\sigma(L)}\\operatorname{Re}(\\lambda)\n+(d^2-d)\\max_{\\lambda\\in\\sigma(L)}\\operatorname{Re}(\\lambda)\n$$",
+      "id": "spectral-trace-bound",
+      "lean_fragment": "      (LinearMap.trace ℂ (MatrixSpace d) L).re ≤\n        (d : ℝ) * sInf (realSpectrum L) + ((d : ℝ) ^ 2 - d) * sSup (realSpectrum L)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conditional $2$-positivity is the sole hypothesis on $L$.",
+      "id": "sole-hypothesis-and-direction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 0 < d → ∀ L : MatrixSpace d →ₗ[ℂ] MatrixSpace d,\n    (∀ (t : ℝ), 0 ≤ t → ∀ ⦃X : Matrix (Fin 2 × Fin d) (Fin 2 × Fin d) ℂ⦄,\n      X.PosSemidef → (amplify (operatorExp L t) X).PosSemidef) →\n    (LinearMap.trace ℂ (MatrixSpace d) L).im = 0 ∧\n      (LinearMap.trace ℂ (MatrixSpace d) L).re ≤\n        (d : ℝ) * sInf (realSpectrum L) + ((d : ℝ) ^ 2 - d) * sSup (realSpectrum L)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c6a5ff9127a112fb2db22e473002ad3f03dd6f1b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target quantifies over conditionally 2-positive complex matrix endomorphisms. It states that the superoperator trace is real and bounds it by the two real spectral endpoints with the coefficients in Eq. (10).",
+      "credit": "Frederik vom Ende, Dariusz Chruściński, Gen Kimura, and Paolo Muratore-Ginanneschi pose Eq. (10) in arXiv:2506.02145v1. Their Theorems 1 and 2 establish the trace-preserving cases for maps and generators. TrureTuring proves the full affirmative assertion in ConditionalTwoPositiveSpectralBound.result at commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "motivation": "The authors ask how the spectral trace bound extends when trace preservation is dropped and the largest spectral real part is free to vary.",
+      "statement": "For every integer $d\\ge 1$ and every complex-linear endomorphism $L$ of $M_d(\\mathbb C)$, suppose $L$ is conditionally $2$-positive. Must the superoperator trace $\\operatorname{tr}(L)$ be real and satisfy the following inequality?\n\n$$\n\\operatorname{tr}(L)\\le d\\min_{\\lambda\\in\\sigma(L)}\\operatorname{Re}(\\lambda)\n+(d^2-d)\\max_{\\lambda\\in\\sigma(L)}\\operatorname{Re}(\\lambda)\n$$",
+      "title": "Trace bound conjecture for conditionally 2-positive maps"
+    },
+    "zh": {
+      "contribution": "Lean 对条件 2-正的复矩阵自映射陈述超算子迹的实数性，并用谱实部的最小值和最大值给出式（10）的上界。",
+      "credit": "Frederik vom Ende、Dariusz Chruściński、Gen Kimura 和 Paolo Muratore-Ginanneschi 在 arXiv:2506.02145v1 提出式（10）。同版定理 1 和 2 分别证明映射和演化生成元的保迹情形。TrureTuring 在提交 60e05b8f00446405fcf3d4251896a4c004852ef7 中的 ConditionalTwoPositiveSpectralBound.result 给出完整正向解答。",
+      "motivation": "原作者询问去掉保迹条件后，能否用谱实部的两端给出超算子迹的上界。此时最大谱实部可以随映射变化。",
+      "statement": "任取整数 $d\\ge 1$ 及 $M_d(\\mathbb C)$ 上的复线性自映射 $L$。若 $L$ 是条件 $2$-正的，其超算子迹 $\\operatorname{tr}(L)$ 是否必为实数并满足下式？\n\n$$\n\\operatorname{tr}(L)\\le d\\min_{\\lambda\\in\\sigma(L)}\\operatorname{Re}(\\lambda)\n+(d^2-d)\\max_{\\lambda\\in\\sigma(L)}\\operatorname{Re}(\\lambda).\n$$",
+      "title": "条件 2-正映射的迹上界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-024004-F4B0-ConditionalTwoPositiveSpectralBound",
+  "review_scope": {
+    "boundary_cases": "Dimension one yields a singleton real spectrum and equality because the maximum coefficient vanishes. At time zero the amplification is the identity. Positive dimension guarantees that the characteristic polynomial has positive degree.",
+    "correspondence": {
+      "conclusion": "The superoperator trace has zero imaginary part, and its real part is at most d times the minimum spectral real part plus (d² − d) times the maximum spectral real part.",
+      "correspondence": "MatrixSpace gives the same complex matrix space. The tensor basis reindexing realizes identity amplification, operatorExp uses the continuous endomorphism composition ring, and realSpectrum takes the real parts of the characteristic roots. The target states the affirmative implication.",
+      "definitions": "The domain is the vector space of complex square matrices. The exponential uses composition of linear maps and the ancillary identity acts on the left tensor factor. The trace is the trace on the full matrix space. The endpoints are the least and greatest real parts of its eigenvalues.",
+      "hypotheses": "For each positive matrix dimension, a complex-linear endomorphism is admitted exactly when its composition exponential at every nonnegative real time preserves positive semidefiniteness after amplification by the identity on two-by-two matrices.",
+      "reviewer": "site-review-u8mc4CbEJrXFnGK2OCPHlY0ehmQR7PPLNz97lH6-4Ik",
+      "scope": "The target covers the full class named after Eq. (10), with arbitrary trace behavior. The paper credits the trace-preserving results to Theorems 1 and 2, and the pinned TrureTuring declaration supplies the affirmative solution to Eq. (10).",
+      "source_statement": "arXiv:2506.02145v1, §3 Outlook, p. 11 asks whether Eq. (10) holds for arbitrary conditionally 2-positive maps. Section 2, pp. 3–4 supplies the domain, positivity, spectrum and trace conventions."
+    },
+    "dependencies": "The target imports Mathlib for matrix orders, tensor bases, the composition exponential, characteristic roots, and linear-map trace. The candidate imports the TrureTuring theorem at its pinned commit, with target elaboration and proof checking assigned to the service and repository CI.",
+    "domains": "Matrix dimensions are positive natural numbers. Matrix entries and linearity are complex, both ancillary dimensions are two, time is real, and both extrema are real.",
+    "nonvacuity": "The zero map meets the condition for every positive dimension. The identity endomorphism as generator also meets the condition and its exponential changes the trace of inputs with nonzero trace at positive time. Every allowed characteristic polynomial has a finite nonempty set of complex roots.",
+    "preparer": "site-publication-c6a5ff9127a112fb2db22e473002ad3f03dd6f1b",
+    "reviewer": "site-review-u8mc4CbEJrXFnGK2OCPHlY0ehmQR7PPLNz97lH6-4Ik",
+    "source_sha256": "0626d31a0fac55ae1328e4c5939af4d9efb0458867071be9b7e61c21a921d847",
+    "target_digest": "e2996aceb294bf54243be5d8c2acd02f9898ff810f121499c0275a6dba1b83c6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Frederik vom Ende",
+      "Dariusz Chruściński",
+      "Gen Kimura",
+      "Paolo Muratore-Ginanneschi"
+    ],
+    "locator": "arXiv:2506.02145v1, §3 (Outlook), p. 11 (PDF p. 11), Eq. (10) and the following definition of conditional 2-positivity.",
+    "path": "README.md",
+    "prior_credit": "The four authors pose Eq. (10) for conditionally 2-positive maps. Theorems 1 and 2 of the same version prove the bounds under trace preservation for 2-positive maps and generators of 2-positive dynamics, respectively. TrureTuring proves the full Eq. (10) assertion, including reality of the superoperator trace, in D5.S3.Quantum.QuantumChannels.ConditionalTwoPositiveSpectralBound.result at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+    "revision": "c6a5ff9127a112fb2db22e473002ad3f03dd6f1b",
+    "sha256": "0626d31a0fac55ae1328e4c5939af4d9efb0458867071be9b7e61c21a921d847"
+  },
+  "source_digest": "0626d31a0fac55ae1328e4c5939af4d9efb0458867071be9b7e61c21a921d847",
+  "sources": {
+    "README.md": {
+      "sha256": "0626d31a0fac55ae1328e4c5939af4d9efb0458867071be9b7e61c21a921d847"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Set\nopen scoped ComplexOrder MatrixOrder Matrix.Norms.L2Operator\n\nabbrev ConditionalTwoPositiveSpectralBound.MatrixSpace (d : ℕ) :=\n  Matrix (Fin d) (Fin d) ℂ\n\nopen ConditionalTwoPositiveSpectralBound\n\nnoncomputable def ConditionalTwoPositiveSpectralBound.amplify {d : ℕ}\n    (T : MatrixSpace d →ₗ[ℂ] MatrixSpace d) :\n    Matrix (Fin 2 × Fin d) (Fin 2 × Fin d) ℂ →ₗ[ℂ]\n      Matrix (Fin 2 × Fin d) (Fin 2 × Fin d) ℂ :=\n  let basis := Module.Basis.tensorProduct (Matrix.stdBasis ℂ (Fin 2) (Fin 2))\n    (Matrix.stdBasis ℂ (Fin d) (Fin d))\n  let coeffs := LinearMap.toMatrix basis basis\n    (TensorProduct.map (LinearMap.id : MatrixSpace 2 →ₗ[ℂ] MatrixSpace 2) T)\n  let reindex := Equiv.prodProdProdComm (Fin 2) (Fin 2) (Fin d) (Fin d)\n  Matrix.toLin (Matrix.stdBasis ℂ (Fin 2 × Fin d) (Fin 2 × Fin d))\n    (Matrix.stdBasis ℂ (Fin 2 × Fin d) (Fin 2 × Fin d))\n    (Matrix.reindex reindex reindex coeffs)\n\nnoncomputable def ConditionalTwoPositiveSpectralBound.operatorExp {d : ℕ}\n    (L : MatrixSpace d →ₗ[ℂ] MatrixSpace d) (t : ℝ) :\n    MatrixSpace d →ₗ[ℂ] MatrixSpace d :=\n  letI : NormedRing (MatrixSpace d →L[ℂ] MatrixSpace d) :=\n    ContinuousLinearMap.toNormedRing\n  (NormedSpace.exp (t • L.toContinuousLinearMap)).toLinearMap\n\ndef ConditionalTwoPositiveSpectralBound.realSpectrum {d : ℕ}\n    (L : MatrixSpace d →ₗ[ℂ] MatrixSpace d) : Set ℝ :=\n  Complex.re '' {z : ℂ | z ∈ L.charpoly.roots}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 0 < d → ∀ L : MatrixSpace d →ₗ[ℂ] MatrixSpace d,\n    (∀ (t : ℝ), 0 ≤ t → ∀ ⦃X : Matrix (Fin 2 × Fin d) (Fin 2 × Fin d) ℂ⦄,\n      X.PosSemidef → (amplify (operatorExp L t) X).PosSemidef) →\n    (LinearMap.trace ℂ (MatrixSpace d) L).im = 0 ∧\n      (LinearMap.trace ℂ (MatrixSpace d) L).re ≤\n        (d : ℝ) * sInf (realSpectrum L) + ((d : ℝ) ^ 2 - d) * sSup (realSpectrum L)\n",
+    "state": "preparing",
+    "target_digest": "e2996aceb294bf54243be5d8c2acd02f9898ff810f121499c0275a6dba1b83c6"
+  },
+  "target_id": "proposition"
+}
